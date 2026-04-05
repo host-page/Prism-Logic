@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Professional Color Palettes</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --panel-bg: #1e272e;
+      --accent: #00d2d3;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: #2d3436;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header { text-align: center; margin-bottom: 40px; }
+    .header h1 { margin: 0; font-weight: 700; color: #2d3436; }
+    .header p { color: #636e72; margin-top: 8px; }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .palette-section {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .palette-section h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      color: #b2bec3;
+    }
+
+    .grid {
+      display: grid;
+      /* Responsive: dynamic columns for any device */
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 12px;
+    }
+
+    .color-card {
+      height: 100px;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+    }
+
+    .color-card:hover {
+      transform: scale(1.08);
+      z-index: 5;
+    }
+
+    .color-card span {
+      font-size: 10px;
+      font-weight: bold;
+      color: white;
+      background: rgba(0,0,0,0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Notification Panel */
+    #info-panel {
+      position: fixed;
+      bottom: -150px; /* Hidden by default */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 400px;
+      background: var(--panel-bg);
+      color: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+      transition: bottom 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      z-index: 10000;
+    }
+
+    #info-panel.active {
+      bottom: 30px;
+    }
+
+    .hex-val {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .meaning-val {
+      font-size: 1rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .status {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Color Theory Masterlist</h1>
+    <p>Click any color to copy hex and see its meaning</p>
+  </div>
+
+  <div class="container">
+    <div class="palette-section">
+      <h2>Vibrant & Modern</h2>
+      <div class="grid">
+        <div class="color-card" style="background:#FF6F61" data-m="Coral: Energy, warmth, and social connection."><span>#FF6F61</span></div>
+        <div class="color-card" style="background:#6B5B95" data-m="Iris: Creativity, wisdom, and mystery."><span>#6B5B95</span></div>
+        <div class="color-card" style="background:#88B04B" data-m="Greenery: Growth, health, and new beginnings."><span>#88B04B</span></div>
+        <div class="color-card" style="background:#F7CAC9" data-m="Rose Quartz: Compassion, composure, and love."><span>#F7CAC9</span></div>
+        <div class="color-card" style="background:#92A8D1" data-m="Serenity: Peace, order, and relaxation."><span>#92A8D1</span></div>
+        <div class="color-card" style="background:#FFD700" data-m="Gold: Wealth, luxury, and success."><span>#FFD700</span></div>
+        <div class="color-card" style="background:#FF4500" data-m="Orange Red: Excitement, action, and heat."><span>#FF4500</span></div>
+        <div class="color-card" style="background:#008080" data-m="Teal: Sophistication, calm, and clarity."><span>#008080</span></div>
+        <div class="color-card" style="background:#DC143C" data-m="Crimson: Power, urgency, and deep emotion."><span>#DC143C</span></div>
+        <div class="color-card" style="background:#2E8B57" data-m="Sea Green: Nature, renewal, and stability."><span>#2E8B57</span></div>
+        <div class="color-card" style="background:#4682B4" data-m="Steel Blue: Reliability, logic, and focus."><span>#4682B4</span></div>
+        <div class="color-card" style="background:#800080" data-m="Purple: Royalty, ambition, and spiritualism."><span>#800080</span></div>
+      </div>
+    </div>
+
+    <div class="palette-section">
+      <h2>Earthy & Professional</h2>
+      <div class="grid">
+        <div class="color-card" style="background:#264653" data-m="Navy: Trust, intelligence, and authority."><span>#264653</span></div>
+        <div class="color-card" style="background:#2A9D8F" data-m="Turquoise: Refreshing, healing, and light."><span>#2A9D8F</span></div>
+        <div class="color-card" style="background:#E9C46A" data-m="Yellow: Optimism, happiness, and curiosity."><span>#E9C46A</span></div>
+        <div class="color-card" style="background:#F4A261" data-m="Sandy Brown: Approachability and friendliness."><span>#F4A261</span></div>
+        <div class="color-card" style="background:#E76F51" data-m="Terra Cotta: Grounded, rustic, and strong."><span>#E76F51</span></div>
+        <div class="color-card" style="background:#A52A2A" data-m="Brown: Reliability, earth, and comfort."><span>#A52A2A</span></div>
+        <div class="color-card" style="background:#5F9EA0" data-m="Cadet Blue: Coolness, peace, and balance."><span>#5F9EA0</span></div>
+        <div class="color-card" style="background:#D2691E" data-m="Chocolate: Wholesome, warm, and honest."><span>#D2691E</span></div>
+        <div class="color-card" style="background:#9ACD32" data-m="Yellow Green: Vitality, zest, and youth."><span>#9ACD32</span></div>
+        <div class="color-card" style="background:#FF1493" data-m="Deep Pink: Boldness, play, and passion."><span>#FF1493</span></div>
+        <div class="color-card" style="background:#20B2AA" data-m="Sea Green: Calmness and modern clarity."><span>#20B2AA</span></div>
+        <div class="color-card" style="background:#B22222" data-m="Firebrick: Courage, strength, and intensity."><span>#B22222</span></div>
+      </div>
+    </div>
+
+    <div class="palette-section">
+      <h2>Deep & Elegant</h2>
+      <div class="grid">
+        <div class="color-card" style="background:#0D3B66" data-m="Deep Blue: Tradition, logic, and security."><span>#0D3B66</span></div>
+        <div class="color-card" style="background:#FAF0CA" data-m="Lemon Chiffon: Cleanliness, light, and softness."><span>#FAF0CA</span></div>
+        <div class="color-card" style="background:#F4D35E" data-m="Mustard: Energy, focus, and brightness."><span>#F4D35E</span></div>
+        <div class="color-card" style="background:#EE964B" data-m="Sandy Orange: Creativity and social warmth."><span>#EE964B</span></div>
+        <div class="color-card" style="background:#F95738" data-m="Bright Red: Boldness, heat, and power."><span>#F95738</span></div>
+        <div class="color-card" style="background:#556B2F" data-m="Olive: Harmony, peace, and natural growth."><span>#556B2F</span></div>
+        <div class="color-card" style="background:#8B0000" data-m="Dark Red: Leadership, courage, and vigor."><span>#8B0000</span></div>
+        <div class="color-card" style="background:#483D8B" data-m="Slate Blue: Insight, depth, and intelligence."><span>#483D8B</span></div>
+        <div class="color-card" style="background:#00CED1" data-m="Cyan: Modernity, fresh tech, and clarity."><span>#00CED1</span></div>
+        <div class="color-card" style="background:#FF6347" data-m="Tomato: Energy, excitement, and appetite."><span>#FF6347</span></div>
+        <div class="color-card" style="background:#FFDAB9" data-m="Peach: Softness, kindness, and sincerity."><span>#FFDAB9</span></div>
+        <div class="color-card" style="background:#708090" data-m="Slate Gray: Neutrality, balance, and logic."><span>#708090</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="info-panel">
+    <span class="hex-val" id="hex-out">#000000</span>
+    <span class="meaning-val" id="mean-out">Meaning loading...</span>
+    <span class="status">✓ Copied to clipboard</span>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.color-card');
+    const panel = document.getElementById('info-panel');
+    const hexOut = document.getElementById('hex-out');
+    const meanOut = document.getElementById('mean-out');
+    let timer;
+
+    cards.forEach(card => {
+      card.addEventListener('click', function() {
+        const hex = this.querySelector('span').innerText;
+        const meaning = this.getAttribute('data-m');
+
+        // Update UI
+        hexOut.innerText = hex;
+        meanOut.innerText = meaning;
+        panel.classList.add('active');
+
+        // Copy Functionality
+        const el = document.createElement('textarea');
+        el.value = hex;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+
+        // Auto-hide panel
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          panel.classList.remove('active');
+        }, 3500);
+      });
+    });
+  </script>
+</body>
+</html>
